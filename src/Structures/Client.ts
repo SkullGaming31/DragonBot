@@ -16,6 +16,7 @@ import path from 'path';
 
 export class ExtendedClient extends Client {
 	commands: Collection<string, CommandType> = new Collection();
+	commandFiles: Collection<string, string> = new Collection();
 	buttons: Collection<string, ButtonType> = new Collection();
 
 	constructor() {
@@ -160,6 +161,7 @@ export class ExtendedClient extends Client {
 				continue;
 			}
 			this.commands.set(command.name, command);
+			this.commandFiles.set(command.name, path.resolve(filePath));
 			slashCommands.push(command as unknown as ApplicationCommandDataResolvable);
 		}
 
